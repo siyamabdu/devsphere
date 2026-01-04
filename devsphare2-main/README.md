@@ -1224,6 +1224,7 @@ After seeding:
 - [CHAPA_SETUP.md](./CHAPA_SETUP.md) - Payment gateway setup
 - [README.DOCKER.md](./README.DOCKER.md) - Docker setup details
 - [EMAIL_IMPLEMENTATION_CHECKLIST.md](./EMAIL_IMPLEMENTATION_CHECKLIST.md) - Email system details
+- [docs/senior-project-report.md](./docs/senior-project-report.md) - Senior project report (SMU)
 
 ---
 
