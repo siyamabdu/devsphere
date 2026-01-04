@@ -10,6 +10,7 @@ import { sponsorAPI } from '../../api/sponsorAPI';
 import CategoryModal from './CategoryModal';
 import HackathonHeader from '../../components/hackathon/HackathonHeader';
 import HackathonTimeline from '../../components/hackathon/HackathonTimeline';
+import { isTeamJoiningOpen } from '../../utils/hackathonTimeline';
 import HackathonTabs from '../../components/hackathon/HackathonTabs';
 import OverviewTab from '../../components/hackathon/OverviewTab';
 import CategoriesTab from '../../components/hackathon/CategoriesTab';
@@ -95,14 +96,15 @@ const HackathonDetail = () => {
   const userTeam = teams.find(team => 
     team.members?.some(member => member.id === user?.id)
   );
+  
+  // Use timeline utility to check if joining is open
   const canJoin = isParticipant && currentHackathon && !userTeam && 
     currentHackathon.status === 'published' &&
-    new Date(currentHackathon.team_deadline) > new Date();
+    isTeamJoiningOpen(currentHackathon);
   
-  // For sponsors, only show teams after deadline has passed
-  const teamDeadlinePassed = currentHackathon?.team_deadline 
-    ? new Date(currentHackathon.team_deadline) <= new Date()
-    : false;
+  // For sponsors, only show teams after deadline has passed (or team joining ended)
+  const teamDeadlinePassed = currentHackathon ? !isTeamJoiningOpen(currentHackathon) : false;
+  
   const showTeamsForSponsor = isSponsor && teamDeadlinePassed;
 
   const handleJoinTeam = async (teamId) => {

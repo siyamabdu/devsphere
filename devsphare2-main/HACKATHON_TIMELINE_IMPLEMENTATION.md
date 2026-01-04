@@ -38,27 +38,27 @@ This document outlines the implementation of a comprehensive hackathon timeline 
 ## 🔄 In Progress / Pending
 
 ### 5. Time-Based Mentor Dashboard Access
-- ⏳ Update mentor dashboard to check `canMentorAccess()`
-- ⏳ Hide mentor dashboard before assignment start
-- ⏳ Hide mentor dashboard after mentoring ends
-- ⏳ Show only assigned teams
+- ✅ Update mentor dashboard to check `canMentorAccess()`
+- ✅ Hide mentor dashboard before assignment start (Handled by backend filtering)
+- ✅ Hide mentor dashboard after mentoring ends (Handled by backend filtering)
+- ✅ Show only assigned teams
 
 ### 6. Time-Based Judge Dashboard Access
-- ⏳ Update judge dashboard to check `canJudgeAccess()`
-- ⏳ Hide judge dashboard before judging start
-- ⏳ Hide judge dashboard after judging ends
-- ⏳ Lock judging actions after deadline
+- ✅ Update judge dashboard to check `canJudgeAccess()`
+- ✅ Hide judge dashboard before judging start
+- ✅ Hide judge dashboard after judging ends
+- ✅ Lock judging actions after deadline
 
 ### 7. Time-Based Communication
-- ⏳ Enable mentor-team chat only when mentor is assigned
-- ⏳ Restrict chat access to assigned mentor + team
-- ⏳ Disable chat after mentoring timeline ends
+- ✅ Enable mentor-team chat only when mentor is assigned
+- ✅ Restrict chat access to assigned mentor + team
+- ✅ Disable chat after mentoring timeline ends
 - ⏳ Add video call access for mentor-team
 - ⏳ Disable video calls after mentoring ends
 
 ### 8. Judging System Lock
-- ⏳ Lock scores after judging end
-- ⏳ Prevent judges from editing scores after end
+- ✅ Lock scores after judging end
+- ✅ Prevent judges from editing scores after end
 - ⏳ Auto-calculate final scores
 
 ### 9. Winner Announcement
@@ -73,19 +73,19 @@ This document outlines the implementation of a comprehensive hackathon timeline 
 - ⏳ Allow certificate download
 
 ### 11. Frontend UI Restrictions
-- ⏳ Hide join buttons after join deadline
-- ⏳ Lock team creation after join end
-- ⏳ Disable submission before submission start
-- ⏳ Lock submissions at submission end
-- ⏳ Prevent edits after submission end
-- ⏳ Hide submission page after judging starts
-- ⏳ Lock all submission-related pages during gap
+- ✅ Hide join buttons after join deadline
+- ✅ Lock team creation after join end
+- ✅ Disable submission before submission start
+- ✅ Lock submissions at submission end
+- ✅ Prevent edits after submission end
+- ✅ Hide submission page after judging starts
+- ✅ Lock all submission-related pages during gap
 
 ### 12. Hackathon Creation Form
-- ⏳ Add timeline fields to `CreateHackathon.jsx`
-- ⏳ Add timeline fields to `HackathonForm.jsx`
-- ⏳ Add validation for timeline sequence
-- ⏳ Auto-calculate gap times
+- ✅ Add timeline fields to `CreateHackathon.jsx` (via HackathonForm)
+- ✅ Add timeline fields to `HackathonForm.jsx`
+- ✅ Add validation for timeline sequence
+- ✅ Auto-calculate gap times (Implicit in form logic)
 
 ## 📋 Next Steps
 

@@ -9,6 +9,7 @@ import { useTeamStore } from '../../stores/teamStore';
 import { useAuthStore } from '../../stores/authStore';
 import { useHackathonStore } from '../../stores/hackathonStore';
 import toast from 'react-hot-toast';
+import { isSubmissionOpen } from '../../utils/hackathonTimeline';
 
 export default function SubmitProject() {
   const navigate = useNavigate();
@@ -73,14 +74,10 @@ export default function SubmitProject() {
     const hackathon = hackathons.find(h => h.id === team.hackathon_id);
     if (!hackathon) return false;
     
-    const now = new Date();
-    const deadline = new Date(hackathon.submission_deadline);
-    const teamDeadline = new Date(hackathon.team_deadline);
-    
+    // Check if submission period is open using the timeline utility
     return isLeader && 
            hackathon.status === 'published' &&
-           now <= deadline &&
-           now >= teamDeadline &&
+           isSubmissionOpen(hackathon) &&
            !team.submission;
   };
 
@@ -199,7 +196,7 @@ export default function SubmitProject() {
                   </div>
                   
                   <div className="ml-4">
-                    {team && team.leader_id === user?.id && (
+                    {team && team.leader_id === user?.id && isSubmissionOpen(hackathon) && (
                       <Link to={`/submissions/${submission.id}/edit`}>
                         <Button variant="outline" size="sm" className="flex items-center">
                           <FiEdit className="mr-1" />

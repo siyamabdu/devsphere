@@ -13,6 +13,7 @@ import { useSubmissionStore } from '../../stores/submissionStore';
 import { useTeamStore } from '../../stores/teamStore';
 import { useAuthStore } from '../../stores/authStore';
 import { useHackathonStore } from '../../stores/hackathonStore';
+import { isSubmissionOpen } from '../../utils/hackathonTimeline';
 
 const submissionSchema = yup.object({
   title: yup.string().required('Title is required').max(255),
@@ -90,12 +91,16 @@ const SubmissionForm = () => {
 
           if (!isLeader && !isEdit) {
             setSubmissionStatus('not_leader');
-          } else if (now < teamDeadline) {
-            setSubmissionStatus('too_early');
-          } else if (now > submissionDeadline) {
-            setSubmissionStatus('too_late');
-          } else {
+          } else if (isSubmissionOpen(data)) {
             setSubmissionStatus('available');
+          } else {
+            // Determine if too early or too late
+            const submissionStart = data.submission_start ? new Date(data.submission_start) : new Date(data.team_deadline);
+            if (now < submissionStart) {
+              setSubmissionStatus('too_early');
+            } else {
+              setSubmissionStatus('too_late');
+            }
           }
         }
       }).catch(() => {
@@ -114,12 +119,16 @@ const SubmissionForm = () => {
 
       if (!isLeader && !isEdit) {
         setSubmissionStatus('not_leader');
-      } else if (now < teamDeadline) {
-        setSubmissionStatus('too_early');
-      } else if (now > submissionDeadline) {
-        setSubmissionStatus('too_late');
-      } else {
+      } else if (isSubmissionOpen(hackathonData)) {
         setSubmissionStatus('available');
+      } else {
+        // Determine if too early or too late
+        const submissionStart = hackathonData.submission_start ? new Date(hackathonData.submission_start) : new Date(hackathonData.team_deadline);
+        if (now < submissionStart) {
+          setSubmissionStatus('too_early');
+        } else {
+          setSubmissionStatus('too_late');
+        }
       }
     }
   }, [currentTeam?.id, currentTeam?.hackathon_id, currentTeam?.leader_id, user?.id, isEdit]);

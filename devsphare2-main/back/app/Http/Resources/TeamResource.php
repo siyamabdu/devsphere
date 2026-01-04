@@ -18,8 +18,12 @@ class TeamResource extends JsonResource
                     'id' => $this->hackathon->id,
                     'title' => $this->hackathon->title,
                     'status' => $this->hackathon->status,
+                    'lifecycle_status' => $this->hackathon->lifecycle_status,
                     'team_deadline' => $this->hackathon->team_deadline,
                     'submission_deadline' => $this->hackathon->submission_deadline,
+                    'mentor_assignment_start' => $this->hackathon->mentor_assignment_start,
+                    'mentor_assignment_end' => $this->hackathon->mentor_assignment_end,
+                    'judging_start' => $this->hackathon->judging_start,
                 ];
             }),
             'category' => $this->whenLoaded('category', function () {

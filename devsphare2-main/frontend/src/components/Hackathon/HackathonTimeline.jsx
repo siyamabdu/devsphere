@@ -15,6 +15,12 @@ const HackathonTimeline = ({ hackathon }) => {
     return isValid(date) && new Date() > date;
   };
 
+  const isBetween = (start, end) => {
+    if (!start || !end) return false;
+    const now = new Date();
+    return new Date(start) <= now && now <= new Date(end);
+  };
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
       {/* Team Registration Card */}
@@ -27,19 +33,44 @@ const HackathonTimeline = ({ hackathon }) => {
             </div>
             <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide">Team Registration</span>
           </div>
-          <p className="text-base font-bold text-gray-900 dark:text-white mb-0.5">
-            {formatDateSafely(hackathon.team_deadline, 'MMM d, yyyy')}
-          </p>
-          <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
-            {formatDateSafely(hackathon.team_deadline, 'h:mm a')}
-          </p>
-          <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium transition-all ${
-            isDatePast(hackathon.team_deadline) 
-              ? 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800' 
-              : 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
-          }`}>
-            {isDatePast(hackathon.team_deadline) ? 'Closed' : 'Open'}
-          </span>
+          
+          {hackathon.team_joining_start && hackathon.team_joining_end ? (
+            <>
+              <p className="text-base font-bold text-gray-900 dark:text-white mb-0.5">
+                {formatDateSafely(hackathon.team_joining_start, 'MMM d')} - {formatDateSafely(hackathon.team_joining_end, 'MMM d, yyyy')}
+              </p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                Ends {formatDateSafely(hackathon.team_joining_end, 'h:mm a')}
+              </p>
+              <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium transition-all ${
+                isBetween(hackathon.team_joining_start, hackathon.team_joining_end)
+                  ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
+                  : (isDatePast(hackathon.team_joining_end) 
+                      ? 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800'
+                      : 'bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-800')
+              }`}>
+                {isBetween(hackathon.team_joining_start, hackathon.team_joining_end) 
+                  ? 'Active' 
+                  : (isDatePast(hackathon.team_joining_end) ? 'Closed' : 'Upcoming')}
+              </span>
+            </>
+          ) : (
+            <>
+              <p className="text-base font-bold text-gray-900 dark:text-white mb-0.5">
+                {formatDateSafely(hackathon.team_deadline, 'MMM d, yyyy')}
+              </p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                {formatDateSafely(hackathon.team_deadline, 'h:mm a')}
+              </p>
+              <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium transition-all ${
+                isDatePast(hackathon.team_deadline) 
+                  ? 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800' 
+                  : 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
+              }`}>
+                {isDatePast(hackathon.team_deadline) ? 'Closed' : 'Open'}
+              </span>
+            </>
+          )}
         </div>
       </div>
 
@@ -53,19 +84,44 @@ const HackathonTimeline = ({ hackathon }) => {
             </div>
             <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide">Submission</span>
           </div>
-          <p className="text-base font-bold text-gray-900 dark:text-white mb-0.5">
-            {formatDateSafely(hackathon.submission_deadline, 'MMM d, yyyy')}
-          </p>
-          <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
-            {formatDateSafely(hackathon.submission_deadline, 'h:mm a')}
-          </p>
-          <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium transition-all ${
-            isDatePast(hackathon.submission_deadline) 
-              ? 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800' 
-              : 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
-          }`}>
-            {isDatePast(hackathon.submission_deadline) ? 'Closed' : 'Open'}
-          </span>
+          
+          {hackathon.submission_start && hackathon.submission_end ? (
+            <>
+              <p className="text-base font-bold text-gray-900 dark:text-white mb-0.5">
+                {formatDateSafely(hackathon.submission_start, 'MMM d')} - {formatDateSafely(hackathon.submission_end, 'MMM d, yyyy')}
+              </p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                Ends {formatDateSafely(hackathon.submission_end, 'h:mm a')}
+              </p>
+              <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium transition-all ${
+                isBetween(hackathon.submission_start, hackathon.submission_end)
+                  ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
+                  : (isDatePast(hackathon.submission_end)
+                      ? 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800'
+                      : 'bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-800')
+              }`}>
+                {isBetween(hackathon.submission_start, hackathon.submission_end)
+                  ? 'Active'
+                  : (isDatePast(hackathon.submission_end) ? 'Closed' : 'Upcoming')}
+              </span>
+            </>
+          ) : (
+            <>
+              <p className="text-base font-bold text-gray-900 dark:text-white mb-0.5">
+                {formatDateSafely(hackathon.submission_deadline, 'MMM d, yyyy')}
+              </p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                {formatDateSafely(hackathon.submission_deadline, 'h:mm a')}
+              </p>
+              <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium transition-all ${
+                isDatePast(hackathon.submission_deadline) 
+                  ? 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800' 
+                  : 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
+              }`}>
+                {isDatePast(hackathon.submission_deadline) ? 'Closed' : 'Open'}
+              </span>
+            </>
+          )}
         </div>
       </div>
 
@@ -79,19 +135,44 @@ const HackathonTimeline = ({ hackathon }) => {
             </div>
             <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide">Judging</span>
           </div>
-          <p className="text-base font-bold text-gray-900 dark:text-white mb-0.5">
-            {formatDateSafely(hackathon.judging_deadline, 'MMM d, yyyy')}
-          </p>
-          <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
-            {formatDateSafely(hackathon.judging_deadline, 'h:mm a')}
-          </p>
-          <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium transition-all ${
-            isDatePast(hackathon.judging_deadline) 
-              ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800' 
-              : 'bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-800'
-          }`}>
-            {isDatePast(hackathon.judging_deadline) ? 'Completed' : 'Pending'}
-          </span>
+          
+          {hackathon.judging_start && hackathon.judging_end ? (
+            <>
+              <p className="text-base font-bold text-gray-900 dark:text-white mb-0.5">
+                {formatDateSafely(hackathon.judging_start, 'MMM d')} - {formatDateSafely(hackathon.judging_end, 'MMM d, yyyy')}
+              </p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                Ends {formatDateSafely(hackathon.judging_end, 'h:mm a')}
+              </p>
+              <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium transition-all ${
+                isBetween(hackathon.judging_start, hackathon.judging_end)
+                  ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
+                  : (isDatePast(hackathon.judging_end)
+                      ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
+                      : 'bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-800')
+              }`}>
+                {isBetween(hackathon.judging_start, hackathon.judging_end)
+                  ? 'Active'
+                  : (isDatePast(hackathon.judging_end) ? 'Completed' : 'Upcoming')}
+              </span>
+            </>
+          ) : (
+            <>
+              <p className="text-base font-bold text-gray-900 dark:text-white mb-0.5">
+                {formatDateSafely(hackathon.judging_deadline, 'MMM d, yyyy')}
+              </p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
+                {formatDateSafely(hackathon.judging_deadline, 'h:mm a')}
+              </p>
+              <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium transition-all ${
+                isDatePast(hackathon.judging_deadline) 
+                  ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800' 
+                  : 'bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-800'
+              }`}>
+                {isDatePast(hackathon.judging_deadline) ? 'Completed' : 'Pending'}
+              </span>
+            </>
+          )}
         </div>
       </div>
     </div>
